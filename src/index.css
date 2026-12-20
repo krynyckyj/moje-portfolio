@@ -106,6 +106,17 @@
     background-size: 100% 1px;
   }
 
+  /* Shown only where nothing can hover (phones, tablets), e.g. inline previews
+     that mouse users get as a floating card instead. */
+  .touch-only {
+    display: none;
+  }
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .touch-only {
+      display: block;
+    }
+  }
+
   /* One button system: primary (filled) and inverse (white on dark). */
   .btn {
     @apply inline-flex min-h-11 items-center gap-2 rounded-btn border px-5 py-3 text-[17px] leading-none no-underline;

@@ -21,32 +21,39 @@ export const content = {
     items: [
       {
         title: 'Noizlee',
-        year: '2026',
+        year: { cs: '2026', en: '2026' },
         href: 'https://noizlee.com',
-        image: '/noizlee.webp',
-        imageMobile: '/noizlee-mobile.webp',
+        external: true,
+        image: '/noizlee-800.webp',
         desc: {
           cs: 'Hra, kde hádáš písničky podle prvních vteřin.',
           en: 'Guess the song from its first few seconds.',
         },
-        role: { cs: 'Design · vývoj · hosting', en: 'Design · build · hosting' },
+        note: {
+          cs: 'Navrhl jsem ji, postavil a provozuju.',
+          en: 'Designed it, built it, keep it running.',
+        },
       },
       {
         title: 'Kuchyně Srubař',
-        year: '2025',
+        year: { cs: '2025', en: '2025' },
         href: 'https://www.kuchyne-srubar.cz/',
-        desc: {
-          cs: 'Web truhlářství. Technická stránka věci.',
-          en: "A joinery's website. The technical side.",
+        external: true,
+        desc: { cs: 'Web truhlářství.', en: "A joinery's website." },
+        // Its current look is not my design; say so plainly.
+        note: {
+          cs: 'Design není můj. Přestěhoval jsem web na nový hosting a starám se o CMS a doménu.',
+          en: 'Not my design. I moved it to new hosting and look after the CMS and domain.',
         },
-        role: { cs: 'Hosting · migrace · CMS · doména', en: 'Hosting · migration · CMS · domain' },
-        // Its current look is not my design, so no big button: just the domain.
-        quietLink: 'kuchyne-srubar.cz',
+      },
+      {
+        title: 'Hardware',
+        year: { cs: 'brzy', en: 'soon' },
+        href: 'https://lab.krynyckyj.dev',
+        desc: { cs: 'Elektronika a věci.', en: 'Electronics and stuff.' },
       },
     ],
-    visit: { cs: 'Otevřít web', en: 'Visit site' },
-    // Screen readers hear which site, not two identical "Visit site" links.
-    visitLabel: { cs: 'Otevřít web {name}', en: 'Visit {name}' },
+    newTab: { cs: '(otevře se v nové kartě)', en: '(opens in a new tab)' },
   },
   contact: {
     lead: { cs: 'Něco v plánu? Napiš.', en: 'Got something? Say hi.' },
