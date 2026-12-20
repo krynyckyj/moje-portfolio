@@ -8,7 +8,8 @@
 - Design i kód z jedné ruky — od prvního skicu po nasazení
 
 ## Projekty
-- [Kuchyně Srubař](https://www.kuchyne-srubar.cz/): Nový web pro truhlářství. Rychlý, přehledný a snadno k nalezení na Googlu.
+- [Noizlee](https://noizlee.com): Hudební hra, ve které poznáváte písničky podle prvních vteřin. Design, vývoj i provoz.
+- [Kuchyně Srubař](https://www.kuchyne-srubar.cz/): Technické zázemí webu truhlářství: hosting, migrace, CMS a doména.
 
 ## Služby
 - Weby na míru pro živnostníky i firmy — rychlé, přístupné, přesně na míru značce
@@ -18,5 +19,6 @@
 ## Kontakt
 - Web: https://krynyckyj.dev
 - Email: maximkportfolio@gmail.com
+- Hardware projekty: https://lab.krynyckyj.dev
 - GitHub: https://github.com/krynyckyj
 - LinkedIn: https://www.linkedin.com/in/maxim-krynyckyj/
