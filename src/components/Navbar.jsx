@@ -20,7 +20,7 @@ function LangSwitch({ lang, setLang }) {
           aria-pressed={lang === code}
           className={[
             'inline-flex min-h-11 min-w-10 items-center justify-center text-[14px] font-medium uppercase transition-colors duration-150 sm:min-w-11',
-            lang === code ? 'text-ink' : 'text-ink/40 hover:text-ink',
+            lang === code ? 'text-ink' : 'text-ink/60 hover:text-ink',
           ].join(' ')}
         >
           {code}
@@ -92,7 +92,7 @@ export default function Navbar() {
               aria-current={active === id ? 'true' : undefined}
               className={[
                 'group relative inline-flex min-h-11 items-center text-[15px] leading-none no-underline transition-colors duration-150 sm:text-[17px]',
-                active === id ? 'text-ink' : 'text-ink/50 hover:text-ink',
+                active === id ? 'text-ink' : 'text-ink/65 hover:text-ink',
               ].join(' ')}
             >
               {t[key][lang]}

@@ -9,10 +9,12 @@ export const content = {
   hero: {
     wordmark: 'Krynyckyj',
     tagline: {
-      cs: 'Dělám weby a věci.',
-      en: 'I build websites and stuff.',
+      cs: 'Dělám weby a',
+      en: 'I build websites and',
     },
-    primary: { cs: 'Napište mi', en: 'Get in touch' },
+    // The last word links to the hardware lab.
+    taglineLink: { cs: 'věci', en: 'stuff' },
+    primary: { cs: 'Napiš mi', en: 'Say hi' },
   },
   projects: {
     heading: { cs: 'Projekty', en: 'Work' },
@@ -38,27 +40,31 @@ export const content = {
           en: "A joinery's website. The technical side.",
         },
         role: { cs: 'Hosting · migrace · CMS · doména', en: 'Hosting · migration · CMS · domain' },
+        // Its current look is not my design, so no big button: just the domain.
+        quietLink: 'kuchyne-srubar.cz',
       },
     ],
     visit: { cs: 'Otevřít web', en: 'Visit site' },
+    // Screen readers hear which site, not two identical "Visit site" links.
+    visitLabel: { cs: 'Otevřít web {name}', en: 'Visit {name}' },
   },
   contact: {
-    lead: { cs: 'Máte projekt? Napište mi.', en: 'Have a project? Get in touch.' },
+    lead: { cs: 'Něco v plánu? Napiš.', en: 'Got something? Say hi.' },
     copied: { cs: 'Zkopírováno', en: 'Copied' },
-    copyHint: { cs: 'Kliknutím zkopírujete', en: 'Click to copy' },
+    copyHint: { cs: 'Zkopírovat e-mail', en: 'Copy email' },
     form: {
       name: { cs: 'Jméno', en: 'Name' },
       email: { cs: 'E-mail', en: 'Email' },
       message: { cs: 'Zpráva', en: 'Message' },
-      send: { cs: 'Odeslat zprávu', en: 'Send message' },
+      send: { cs: 'Odeslat', en: 'Send' },
       sending: { cs: 'Odesílám…', en: 'Sending…' },
       error: {
-        cs: 'Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo napište přímo na e-mail.',
-        en: "The message didn't go through. Try again, or email me directly.",
+        cs: 'Neodešlo se to. Zkus to znovu, nebo napiš rovnou na e-mail.',
+        en: "Didn't go through. Try again, or just email me.",
       },
-      thankyou: { cs: 'Díky, zpráva dorazila', en: 'Thanks, your message arrived' },
+      thankyou: { cs: 'Díky, dorazilo to', en: 'Thanks, got it' },
       thankyouSub: {
-        cs: 'Ozvu se vám co nejdřív.',
+        cs: 'Brzo se ozvu.',
         en: "I'll get back to you soon.",
       },
     },

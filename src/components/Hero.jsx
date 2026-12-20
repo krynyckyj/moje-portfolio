@@ -49,7 +49,15 @@ export default function Hero() {
             delay={0.25}
             className="text-balance text-[24px] leading-[1.4] sm:text-[32px]"
           >
-            {t.tagline[lang]}
+            {t.tagline[lang]}{' '}
+            {/* Always underlined (faintly) so it reads as a link without hover. */}
+            <a
+              href={content.links.lab}
+              className="underline decoration-ink/30 decoration-1 underline-offset-[0.18em] transition-[text-decoration-color] duration-150 hover:decoration-ink"
+            >
+              {t.taglineLink[lang]}
+            </a>
+            .
           </SplitReveal>
 
           <div data-rise className="mt-8 sm:mt-10">

@@ -20,18 +20,18 @@ export default function Projects() {
           {t.items.map((project, i) => {
             const id = `projekt-${i}`
             return (
-              <article key={project.title} aria-labelledby={id} className={project.image ? '' : 'border-t border-white/15 pt-8 sm:pt-12'}>
+              <article key={project.title} aria-labelledby={id}>
                 {project.image && (
                   // Duplicate of the button link, so hidden from keyboard and screen readers.
                   <a href={project.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="group mb-5 block sm:mb-8">
-                    <picture className="block aspect-[393/560] overflow-hidden rounded-card bg-white/5 ring-1 ring-white/10 sm:aspect-[1600/840]">
+                    <picture className="block aspect-[393/560] overflow-hidden rounded-card bg-white/[0.06] ring-1 ring-white/10 sm:aspect-[16/10]">
                       <source media="(max-width: 639px)" srcSet={project.imageMobile} width={786} height={1704} />
                       <img
                         src={project.image}
                         srcSet={`${project.image.replace('.webp', '-800.webp')} 800w, ${project.image} 1600w`}
                         sizes="(min-width: 1200px) 1088px, calc(100vw - 112px)"
                         width={1600}
-                        height={840}
+                        height={1000}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -48,11 +48,30 @@ export default function Projects() {
                       <span className="font-body text-[15px] font-normal tabular-nums text-gallery/50">{project.year}</span>
                     </h3>
                     <p className="mt-2 max-w-[44ch] text-[16px] leading-relaxed text-gallery/75 sm:text-[18px]">{project.desc[lang]}</p>
-                    <p className="mt-2 text-[14px] text-gallery/50">{project.role[lang]}</p>
+                    <p className="mt-2 text-[14px] text-gallery/50">
+                      {project.role[lang]}
+                      {project.quietLink && (
+                        <>
+                          {' · '}
+                          <a href={project.href} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-gallery/70 underline decoration-white/30 underline-offset-[0.2em] transition-colors duration-150 hover:text-gallery hover:decoration-gallery">
+                            {project.quietLink}
+                          </a>
+                        </>
+                      )}
+                    </p>
                   </div>
-                  <Button href={project.href} target="_blank" rel="noopener noreferrer" variant="inverse" className="shrink-0 whitespace-nowrap px-4 text-[15px] sm:px-5 sm:text-[17px]">
-                    {t.visit[lang]}
-                  </Button>
+                  {!project.quietLink && (
+                    <Button
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t.visitLabel[lang].replace('{name}', project.title)}
+                      variant="inverse"
+                      className="shrink-0 whitespace-nowrap px-4 text-[15px] sm:px-5 sm:text-[17px]"
+                    >
+                      {t.visit[lang]}
+                    </Button>
+                  )}
                 </div>
               </article>
             )
