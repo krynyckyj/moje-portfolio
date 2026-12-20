@@ -1,10 +1,10 @@
 import { useLanguage } from '../context/LanguageContext'
 import { content } from '../content'
-import CompareSlider from './CompareSlider'
 import SplitReveal from './SplitReveal'
 import Button from './Button'
 
 // Opens the dark half of the page (work + contact).
+// Each project: optional screenshot, then name + year, one line, what I did, link.
 export default function Projects() {
   const { lang } = useLanguage()
   const t = content.projects
@@ -16,34 +16,48 @@ export default function Projects() {
           {t.heading[lang]}
         </SplitReveal>
 
-        {t.items.map((project) => (
-            <article key={project.title} aria-labelledby="srubar-title">
-              <CompareSlider
-                header={
-                  <h3 id="srubar-title" className="flex items-baseline gap-3 font-display text-[24px] font-medium leading-tight sm:text-[28px]">
-                    {project.title}
-                    <span className="font-body text-[15px] font-normal tabular-nums text-gallery/50">{project.year}</span>
-                  </h3>
-                }
-                before={project.imageBefore}
-                after={project.image}
-                beforeMobile={project.imageBeforeMobile}
-                afterMobile={project.imageMobile}
-                size={project.imageSize}
-                labels={{ before: t.before[lang], after: t.after[lang] }}
-                ariaLabel={t.compareLabel[lang]}
-                switchLabel={t.switchLabel[lang]}
-              />
+        <div className="flex flex-col gap-16 sm:gap-24">
+          {t.items.map((project, i) => {
+            const id = `projekt-${i}`
+            return (
+              <article key={project.title} aria-labelledby={id} className={project.image ? '' : 'border-t border-white/15 pt-8 sm:pt-12'}>
+                {project.image && (
+                  // Duplicate of the button link, so hidden from keyboard and screen readers.
+                  <a href={project.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="group mb-5 block sm:mb-8">
+                    <picture className="block aspect-[393/560] overflow-hidden rounded-card bg-white/5 ring-1 ring-white/10 sm:aspect-[1600/840]">
+                      <source media="(max-width: 639px)" srcSet={project.imageMobile} width={786} height={1704} />
+                      <img
+                        src={project.image}
+                        srcSet={`${project.image.replace('.webp', '-800.webp')} 800w, ${project.image} 1600w`}
+                        sizes="(min-width: 1200px) 1088px, calc(100vw - 112px)"
+                        width={1600}
+                        height={840}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                      />
+                    </picture>
+                  </a>
+                )}
 
-              {/* Text left, action right: the button sits where the eye ends the line. */}
-              <div className="mt-5 flex items-start justify-between gap-5 sm:mt-8 sm:gap-8">
-                <p className="max-w-[40ch] text-[16px] leading-relaxed text-gallery/75 sm:text-[18px]">{project.desc[lang]}</p>
-                <Button href={project.href} target="_blank" rel="noopener noreferrer" variant="inverse" className="shrink-0 whitespace-nowrap px-4 text-[15px] sm:px-5 sm:text-[17px]">
-                  {t.visit[lang]}
-                </Button>
-              </div>
-            </article>
-        ))}
+                <div className="flex items-start justify-between gap-5 sm:gap-8">
+                  <div>
+                    <h3 id={id} className="flex items-baseline gap-3 font-display text-[24px] font-medium leading-tight sm:text-[28px]">
+                      {project.title}
+                      <span className="font-body text-[15px] font-normal tabular-nums text-gallery/50">{project.year}</span>
+                    </h3>
+                    <p className="mt-2 max-w-[44ch] text-[16px] leading-relaxed text-gallery/75 sm:text-[18px]">{project.desc[lang]}</p>
+                    <p className="mt-2 text-[14px] text-gallery/50">{project.role[lang]}</p>
+                  </div>
+                  <Button href={project.href} target="_blank" rel="noopener noreferrer" variant="inverse" className="shrink-0 whitespace-nowrap px-4 text-[15px] sm:px-5 sm:text-[17px]">
+                    {t.visit[lang]}
+                  </Button>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

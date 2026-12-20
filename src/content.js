@@ -18,29 +18,28 @@ export const content = {
     heading: { cs: 'Vybrané projekty', en: 'Selected work' },
     items: [
       {
+        title: 'Noizlee',
+        year: '2026',
+        href: 'https://noizlee.com',
+        image: '/noizlee.webp',
+        imageMobile: '/noizlee-mobile.webp',
+        desc: {
+          cs: 'Hudební hra: poznej písničku podle prvních vteřin. Denní výzva i párty s kamarády.',
+          en: 'A music game: name the song from its first seconds. A daily challenge and parties with friends.',
+        },
+        role: { cs: 'Design · vývoj · provoz', en: 'Design · build · running it' },
+      },
+      {
         title: 'Kuchyně Srubař',
         year: '2025',
         href: 'https://www.kuchyne-srubar.cz/',
-        domain: 'kuchyne-srubar.cz',
-        image: '/kuchyne-srubar.webp',
-        imageBefore: '/kuchyne-srubar-old.webp',
-        // Phone captures of both sites, so phones compare phone views uncropped.
-        imageMobile: '/kuchyne-srubar-mobile.webp',
-        imageBeforeMobile: '/kuchyne-srubar-old-mobile.webp',
-        imageSize: [1600, 702],
         desc: {
-          cs: 'Nový web pro truhlářství. Rychlý, přehledný a snadno k nalezení na Googlu.',
-          en: 'A new website for a joinery. Fast, clear and easy to find on Google.',
+          cs: 'Technické zázemí webu truhlářství, od hostingu po doménu.',
+          en: 'The technical side of a joinery website, from hosting to domain.',
         },
+        role: { cs: 'Hosting · migrace · CMS · doména', en: 'Hosting · migration · CMS · domain' },
       },
     ],
-    before: { cs: 'Původní web', en: 'Old site' },
-    after: { cs: 'Nový web', en: 'New site' },
-    compareLabel: {
-      cs: 'Porovnání původního a nového webu. Šipkami posunete dělicí čáru.',
-      en: 'Old and new site compared. Use the arrow keys to move the divider.',
-    },
-    switchLabel: { cs: 'Zobrazit verzi webu', en: 'Show site version' },
     visit: { cs: 'Otevřít web', en: 'Visit site' },
   },
   contact: {
@@ -68,5 +67,6 @@ export const content = {
     emailAddress: 'maximkportfolio@gmail.com',
     linkedin: 'https://www.linkedin.com/in/maxim-krynyckyj/',
     github: 'https://github.com/krynyckyj',
+    lab: 'https://lab.krynyckyj.dev',
   },
 }
