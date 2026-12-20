@@ -17,10 +17,22 @@ export default function Projects() {
     () => {
       gsap.matchMedia().add(FINE, () => {
         const card = preview.current
+        const mask = card.querySelector('[data-mask]')
         const img = card.querySelector('img')
-        const moveX = gsap.quickTo(card, 'x', { duration: 0.5, ease: EASE_OUT })
-        const moveY = gsap.quickTo(card, 'y', { duration: 0.5, ease: EASE_OUT })
+        const OFFSET_X = 24
+        const OFFSET_Y = -60
+        const toX = gsap.quickTo(card, 'x', { duration: 0.55, ease: EASE_OUT })
+        const toY = gsap.quickTo(card, 'y', { duration: 0.55, ease: EASE_OUT })
+        // Tilt follows how fast the pointer moves sideways, then settles.
+        const toRot = gsap.quickTo(card, 'rotation', { duration: 0.7, ease: 'power3.out' })
+        let lastX = 0
+        let settle
         const cleanups = []
+
+        // Warm the cache so the first hover never shows an empty frame.
+        root.current.querySelectorAll('[data-row]').forEach((row) => {
+          if (row.dataset.image) new Image().src = row.dataset.image
+        })
 
         root.current.querySelectorAll('[data-row]').forEach((row) => {
           const chars = row.querySelectorAll('[data-ch]')
@@ -34,22 +46,35 @@ export default function Projects() {
           })
           const src = row.dataset.image
 
-          const follow = (e) => {
-            moveX(e.clientX + 28)
-            moveY(e.clientY - 80)
-          }
           const enter = (e) => {
             roll.timeScale(1).play()
             if (!src) return
             img.src = src
-            // First frame: jump to the cursor, then ease from there.
-            gsap.set(card, { x: e.clientX + 28, y: e.clientY - 80 })
-            gsap.to(card, { autoAlpha: 1, scale: 1, rotate: -3, duration: 0.35, ease: EASE_OUT })
+            lastX = e.clientX
+            gsap.killTweensOf([mask, img])
+            gsap.set(card, { x: e.clientX + OFFSET_X, y: e.clientY + OFFSET_Y, autoAlpha: 1 })
+            // Wipe up from the bottom while the shot settles from a slight zoom.
+            gsap.fromTo(mask, { clipPath: 'inset(100% 0% 0% 0% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 6px)', duration: 0.6, ease: 'expo.out' })
+            gsap.fromTo(img, { scale: 1.25, yPercent: 8 }, { scale: 1, yPercent: 0, duration: 0.9, ease: 'expo.out' })
           }
-          const move = (e) => src && follow(e)
+          const move = (e) => {
+            if (!src) return
+            toX(e.clientX + OFFSET_X)
+            toY(e.clientY + OFFSET_Y)
+            toRot(gsap.utils.clamp(-10, 10, (e.clientX - lastX) * 0.6))
+            lastX = e.clientX
+            clearTimeout(settle)
+            settle = setTimeout(() => toRot(0), 90)
+          }
           const leave = () => {
             roll.timeScale(1.4).reverse()
-            if (src) gsap.to(card, { autoAlpha: 0, scale: 0.92, rotate: -6, duration: 0.25, ease: EASE_OUT })
+            if (!src) return
+            gsap.to(mask, {
+              clipPath: 'inset(0% 0% 100% 0% round 6px)',
+              duration: 0.35,
+              ease: 'power3.in',
+              onComplete: () => gsap.set(card, { autoAlpha: 0 }),
+            })
           }
           row.addEventListener('pointerenter', enter)
           row.addEventListener('pointermove', move)
@@ -60,7 +85,10 @@ export default function Projects() {
             row.removeEventListener('pointerleave', leave)
           })
         })
-        return () => cleanups.forEach((fn) => fn())
+        return () => {
+          clearTimeout(settle)
+          cleanups.forEach((fn) => fn())
+        }
       })
     },
     { scope: root, dependencies: [lang], revertOnUpdate: true },
@@ -85,7 +113,7 @@ export default function Projects() {
             <li
               key={p.title}
               data-row
-              data-image={p.image}
+              data-image={p.image?.[lang]}
               className="group relative border-t border-white/15 py-8 first:border-t-0 first:pt-0 sm:py-12"
             >
               <div className="flex items-baseline justify-between gap-6">
@@ -120,13 +148,13 @@ export default function Projects() {
               {/* No hover on touch screens (or no motion wanted), so the screenshot sits in the row. */}
               {p.image && (
                 <img
-                  src={p.image}
+                  src={p.image[lang]}
                   alt=""
                   width={800}
                   height={500}
                   loading="lazy"
                   decoding="async"
-                  className="touch-only mt-6 w-full max-w-[520px] -rotate-1 rounded-[6px] shadow-[0_12px_32px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
+                  className="touch-only mt-6 w-full max-w-[300px] -rotate-1 rounded-[6px] shadow-[0_12px_32px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
                 />
               )}
             </li>
@@ -134,13 +162,11 @@ export default function Projects() {
         </ul>
       </div>
 
-      {/* Floating preview for mouse users; positioned by GSAP, never takes clicks. */}
-      <div
-        ref={preview}
-        aria-hidden="true"
-        className="pointer-events-none invisible fixed left-0 top-0 z-40 w-[clamp(280px,28vw,420px)] scale-[0.92] opacity-0"
-      >
-        <img src={t.items.find((p) => p.image)?.image} alt="" width={800} height={500} className="w-full rounded-[6px] shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-1 ring-white/15" />
+      {/* Floating preview for mouse users; GSAP positions and reveals it, it never takes clicks. */}
+      <div ref={preview} aria-hidden="true" className="pointer-events-none invisible fixed left-0 top-0 z-40 w-[clamp(200px,17vw,250px)]">
+        <div data-mask className="overflow-hidden rounded-[6px] shadow-[0_14px_36px_rgba(0,0,0,0.6)] ring-1 ring-white/15" style={{ clipPath: 'inset(100% 0% 0% 0% round 6px)' }}>
+          <img src={t.items[0].image[lang]} alt="" width={800} height={500} className="block w-full origin-bottom" />
+        </div>
       </div>
     </section>
   )

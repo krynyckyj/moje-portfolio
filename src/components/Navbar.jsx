@@ -9,24 +9,28 @@ const links = [
 
 const HEADER = 64 // px, matches h-16 and scroll-padding-top
 
+// One button: shows the current language; a click rolls it to the other one.
+// Its label is written in the language you'd switch to, so it's readable there.
 function LangSwitch({ lang, setLang }) {
+  const next = lang === 'cs' ? 'en' : 'cs'
   return (
-    <div role="group" aria-label="Language" className="flex items-center">
-      {['cs', 'en'].map((code) => (
-        <button
-          key={code}
-          type="button"
-          onClick={() => setLang(code)}
-          aria-pressed={lang === code}
-          className={[
-            'inline-flex min-h-11 min-w-10 items-center justify-center text-[14px] font-medium uppercase transition-colors duration-150 sm:min-w-11',
-            lang === code ? 'text-ink' : 'text-ink/60 hover:text-ink',
-          ].join(' ')}
+    <button
+      type="button"
+      onClick={() => setLang(next)}
+      aria-label={next === 'en' ? 'Switch to English' : 'Přepnout do češtiny'}
+      lang={next}
+      className="inline-flex min-h-11 min-w-11 items-center justify-center text-[14px] font-medium uppercase text-ink/70 transition-colors duration-150 hover:text-ink"
+    >
+      <span aria-hidden="true" className="relative block h-[1.25em] overflow-hidden leading-[1.25em]">
+        <span
+          className="block transition-transform duration-300 ease-out"
+          style={{ transform: lang === 'cs' ? 'translateY(0)' : 'translateY(-50%)' }}
         >
-          {code}
-        </button>
-      ))}
-    </div>
+          <span className="block">cs</span>
+          <span className="block">en</span>
+        </span>
+      </span>
+    </button>
   )
 }
 
@@ -105,7 +109,7 @@ export default function Navbar() {
             </a>
           ))}
           <span className="hidden h-5 w-px bg-ink/15 sm:block" aria-hidden="true" />
-          <div className="-mr-2.5 sm:-mx-3">
+          <div className="-mr-3 sm:-mx-3">
             <LangSwitch lang={lang} setLang={setLang} />
           </div>
         </div>
