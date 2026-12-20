@@ -9,13 +9,13 @@ export const content = {
   hero: {
     wordmark: 'Krynyckyj',
     tagline: {
-      cs: 'Navrhuji a programuji weby a webové aplikace, od prvního návrhu po spuštění.',
-      en: 'I design and build websites and web apps, from first sketch to launch.',
+      cs: 'Dělám weby a věci.',
+      en: 'I build websites and stuff.',
     },
     primary: { cs: 'Napište mi', en: 'Get in touch' },
   },
   projects: {
-    heading: { cs: 'Vybrané projekty', en: 'Selected work' },
+    heading: { cs: 'Projekty', en: 'Work' },
     items: [
       {
         title: 'Noizlee',
@@ -24,18 +24,18 @@ export const content = {
         image: '/noizlee.webp',
         imageMobile: '/noizlee-mobile.webp',
         desc: {
-          cs: 'Hudební hra: poznej písničku podle prvních vteřin. Denní výzva i párty s kamarády.',
-          en: 'A music game: name the song from its first seconds. A daily challenge and parties with friends.',
+          cs: 'Hra, kde hádáš písničky podle prvních vteřin.',
+          en: 'Guess the song from its first few seconds.',
         },
-        role: { cs: 'Design · vývoj · provoz', en: 'Design · build · running it' },
+        role: { cs: 'Design · vývoj · hosting', en: 'Design · build · hosting' },
       },
       {
         title: 'Kuchyně Srubař',
         year: '2025',
         href: 'https://www.kuchyne-srubar.cz/',
         desc: {
-          cs: 'Technické zázemí webu truhlářství, od hostingu po doménu.',
-          en: 'The technical side of a joinery website, from hosting to domain.',
+          cs: 'Web truhlářství. Technická stránka věci.',
+          en: "A joinery's website. The technical side.",
         },
         role: { cs: 'Hosting · migrace · CMS · doména', en: 'Hosting · migration · CMS · domain' },
       },
