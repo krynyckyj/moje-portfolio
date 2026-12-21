@@ -8,7 +8,6 @@ import { gsap, useGSAP, EASE_OUT, FULL } from '../lib/gsap'
 // "copied" label rises in from below; after a moment they swap back.
 export default function CopyEmailButton({ className = '', revealClassName = '' }) {
   const { lang } = useLanguage()
-  const email = content.links.emailAddress
   const root = useRef(null)
   const tl = useRef(null)
 
@@ -27,10 +26,13 @@ export default function CopyEmailButton({ className = '', revealClassName = '' }
     { scope: root },
   )
 
-  const { copied, copy } = useCopyEmail({
-    onCopied: () => tl.current?.timeScale(1).play(),
+  const { status, copy } = useCopyEmail({
+    onStatus: () => tl.current?.timeScale(1).play(),
     onReset: () => tl.current?.timeScale(1.4).reverse(),
   })
+  const label = content.contact.copyAction[lang]
+  const statusText =
+    status === 'copied' ? content.contact.copied[lang] : status === 'error' ? content.contact.copyError[lang] : ''
 
   return (
     <button
@@ -38,19 +40,19 @@ export default function CopyEmailButton({ className = '', revealClassName = '' }
       type="button"
       onClick={copy}
       title={content.contact.copyHint[lang]}
-      aria-label={`${email}, ${content.contact.copyHint[lang]}`}
-      className={['relative inline-flex overflow-hidden', className].join(' ')}
+      aria-label={label}
+      className={['relative inline-flex cursor-pointer overflow-hidden', className].join(' ')}
     >
-      {/* The copy glyph says what a click does, on touch too (title never shows there). */}
-      <span data-address className="inline-flex items-center gap-2.5">
-        {email}
+      <span className="sr-only">{label}</span>
+      <span data-address aria-hidden="true" className="inline-flex items-center gap-2.5">
+        {label}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 opacity-50">
           <rect x="9" y="9" width="12" height="12" rx="2" />
           <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
         </svg>
       </span>
       <span data-copied aria-live="polite" className={['absolute inset-0 flex items-center', revealClassName].join(' ')}>
-        {copied ? content.contact.copied[lang] : ''}
+        {statusText}
       </span>
     </button>
   )

@@ -1,44 +1,56 @@
 import { useState } from 'react'
 import { content } from '../content'
 
-// Copies the portfolio email to the clipboard and exposes a transient `copied`
-// flag. Guards against insecure contexts / older browsers where
-// `navigator.clipboard` is undefined, and only flips `copied` once the copy
-// actually succeeds (so the UI never claims success when nothing was copied).
-// `onCopied` / `onReset` let the caller drive its own animation.
-export function useCopyEmail({ resetMs = 2000, onCopied, onReset } = {}) {
-  const [copied, setCopied] = useState(false)
+// Copies the portfolio email and reports success or failure so the UI can
+// confirm the result. Falls back when the Clipboard API is unavailable or denied.
+export function useCopyEmail({ resetMs = 2000, onStatus, onReset } = {}) {
+  const [status, setStatus] = useState('idle')
 
-  const flag = () => {
-    setCopied(true)
-    onCopied?.()
+  const flag = (next) => {
+    setStatus(next)
+    onStatus?.(next)
     setTimeout(() => {
-      setCopied(false)
+      setStatus('idle')
       onReset?.()
     }, resetMs)
   }
 
-  const copy = () => {
+  const copy = async () => {
     const email = content.links.emailAddress
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(email).then(flag).catch(() => {})
-      return
-    }
-    // Fallback for non-secure origins (http/file) where clipboard API is absent
-    try {
+
+    const legacyCopy = () => {
       const ta = document.createElement('textarea')
       ta.value = email
       ta.style.position = 'fixed'
       ta.style.opacity = '0'
       document.body.appendChild(ta)
+      ta.focus()
       ta.select()
-      document.execCommand('copy')
-      document.body.removeChild(ta)
-      flag()
-    } catch {
-      /* clipboard unavailable — silently ignore */
+      try {
+        return document.execCommand('copy')
+      } finally {
+        ta.remove()
+      }
     }
+
+    let succeeded = false
+    try {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(email)
+          succeeded = true
+        } catch {
+          succeeded = legacyCopy()
+        }
+      } else {
+        succeeded = legacyCopy()
+      }
+    } catch (error) {
+      console.error('Unable to copy email address:', error)
+    }
+
+    flag(succeeded ? 'copied' : 'error')
   }
 
-  return { copied, copy }
+  return { status, copy }
 }

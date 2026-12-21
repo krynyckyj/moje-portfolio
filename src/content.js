@@ -54,6 +54,8 @@ export const content = {
   contact: {
     lead: { cs: 'Něco v plánu? Napiš.', en: 'Got something? Say hi.' },
     copied: { cs: 'Zkopírováno', en: 'Copied' },
+    copyAction: { cs: 'Kopírovat e-mail', en: 'Copy email' },
+    copyError: { cs: 'Kopírování se nezdařilo', en: 'Copy failed' },
     copyHint: { cs: 'Zkopírovat e-mail', en: 'Copy email' },
     form: {
       name: { cs: 'Jméno', en: 'Name' },
@@ -73,7 +75,7 @@ export const content = {
     },
   },
   links: {
-    emailAddress: 'maximkportfolio@gmail.com',
+    emailAddress: 'maxim@krynyckyj.dev',
     linkedin: 'https://www.linkedin.com/in/maxim-krynyckyj/',
     github: 'https://github.com/krynyckyj',
     lab: 'https://lab.krynyckyj.dev',
