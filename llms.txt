@@ -18,7 +18,7 @@
 
 ## Kontakt
 - Web: https://krynyckyj.dev
-- Email: maximkportfolio@gmail.com
+- Email: maxim@krynyckyj.dev
 - Hardware projekty: https://lab.krynyckyj.dev
 - GitHub: https://github.com/krynyckyj
 - LinkedIn: https://www.linkedin.com/in/maxim-krynyckyj/
