@@ -54,8 +54,6 @@ export const content = {
   contact: {
     lead: { cs: 'Něco v plánu? Napiš.', en: 'Got something? Say hi.' },
     copied: { cs: 'Zkopírováno', en: 'Copied' },
-    copyAction: { cs: 'Kopírovat e-mail', en: 'Copy email' },
-    copyError: { cs: 'Kopírování se nezdařilo', en: 'Copy failed' },
     copyHint: { cs: 'Zkopírovat e-mail', en: 'Copy email' },
     form: {
       name: { cs: 'Jméno', en: 'Name' },
