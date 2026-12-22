@@ -66,7 +66,7 @@ export default function Contact() {
             </SplitReveal>
 
             <div className="flex flex-col items-start gap-4">
-              <CopyEmailButton className="link-draw py-2 text-[20px] [--ul-gap:4px] sm:text-[22px]" />
+              <CopyEmailButton className="link-draw py-2 text-[18px] [--ul-gap:4px] min-[360px]:text-[20px] sm:text-[22px]" />
               <div className="flex gap-6 text-[16px]">
                 <a href={content.links.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   LinkedIn

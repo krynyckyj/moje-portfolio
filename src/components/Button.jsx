@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, EASE_OUT, FINE } from '../lib/gsap'
+import { useKernedLetters } from '../lib/kern'
 
 // Site button. The button itself never moves (its hit area stays put). On hover
 // the label rolls letter by letter: each letter slides up out of a window while
@@ -11,6 +12,7 @@ const VARIANTS = { primary: 'btn-primary', inverse: 'btn-inverse', ghost: 'btn-g
 export default function Button({ href, variant = 'primary', className = '', children, ...rest }) {
   const root = useRef(null)
   const chars = [...String(children)]
+  useKernedLetters(root, String(children))
 
   useGSAP(
     () => {

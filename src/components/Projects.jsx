@@ -1,7 +1,8 @@
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import { content } from '../content'
 import { gsap, useGSAP, EASE_OUT, FINE } from '../lib/gsap'
+import { useKernedLetters } from '../lib/kern'
 
 // Work as a list of big names, set like the hero wordmark. The one playful bit:
 // on hover a name rolls letter by letter (the site's button motion, at display
@@ -12,6 +13,9 @@ export default function Projects() {
   const t = content.projects
   const root = useRef(null)
   const preview = useRef(null)
+
+  // Names are split into letters for the roll, which drops the font's kerning.
+  useKernedLetters(root)
 
   useGSAP(
     () => {
@@ -94,11 +98,23 @@ export default function Projects() {
     { scope: root, dependencies: [lang], revertOnUpdate: true },
   )
 
+  // Letters grouped by word, so a long name wraps between words, never inside one.
   const letters = (text) =>
-    [...text].map((c, i) => (
-      <span key={i} data-ch className="inline-block whitespace-pre">
-        {c}
-      </span>
+    text.split(' ').map((word, w) => (
+      <Fragment key={w}>
+        {w > 0 && (
+          <span data-ch className="inline-block whitespace-pre">
+            {' '}
+          </span>
+        )}
+        <span className="inline-block whitespace-nowrap">
+          {[...word].map((c, i) => (
+            <span key={i} data-ch className="inline-block">
+              {c}
+            </span>
+          ))}
+        </span>
+      </Fragment>
     ))
 
   return (
